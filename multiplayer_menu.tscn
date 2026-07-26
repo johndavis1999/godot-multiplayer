@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://x1rctcbxefso"]
+
+[ext_resource type="Script" uid="uid://b5kql3lrpoul1" path="res://multiplayer_menu.gd" id="1_326qw"]
+[ext_resource type="PackedScene" uid="uid://bw5uvu8ipo0f7" path="res://character_body_2d.tscn" id="2_hctnh"]
+
+[node name="MultiplayerMenu" type="Control" unique_id=1220062861]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_326qw")
+player_scene = ExtResource("2_hctnh")
+
+[node name="Host" type="Button" parent="." unique_id=1588574240]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 166.0
+offset_right = 799.0
+offset_bottom = 248.0
+text = "CREAR SALA"
+
+[node name="Join" type="Button" parent="." unique_id=1657800090]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 310.0
+offset_right = 795.0
+offset_bottom = 392.0
+text = "UNIRSE A UNA SALA"
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1138875222]
+_spawnable_scenes = PackedStringArray("uid://bw5uvu8ipo0f7")
+spawn_path = NodePath("..")
+
+[connection signal="pressed" from="Host" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="Join" to="." method="_on_join_pressed"]
